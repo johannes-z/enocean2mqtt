@@ -41,19 +41,19 @@ jobs:
         include:
           - os: ubuntu-latest
             target: linux-x64
-            asset: eep-server-linux-x64
+            asset: enocean2mqtt-linux-x64
           - os: ubuntu-24.04-arm
             target: linux-arm64
-            asset: eep-server-linux-arm64
+            asset: enocean2mqtt-linux-arm64
           - os: macos-15-intel
             target: darwin-x64
-            asset: eep-server-darwin-x64
+            asset: enocean2mqtt-darwin-x64
           - os: macos-14
             target: darwin-arm64
-            asset: eep-server-darwin-arm64
+            asset: enocean2mqtt-darwin-arm64
           - os: windows-latest
             target: windows-x64
-            asset: eep-server-windows-x64.exe
+            asset: enocean2mqtt-windows-x64.exe
 
     steps:
       - name: Check out tag
@@ -76,7 +76,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.target }}
-          path: packages/server/release/${{ matrix.asset }}
+          path: release/${{ matrix.asset }}
 
   release:
     name: Publish GitHub release
@@ -96,8 +96,8 @@ jobs:
         with:
           body_path: release/CHANGELOG.md
           files: |
-            release/eep-server-linux-x64
-            release/eep-server-linux-arm64
-            release/eep-server-darwin-x64
-            release/eep-server-darwin-arm64
-            release/eep-server-windows-x64.exe
+            release/enocean2mqtt-linux-x64
+            release/enocean2mqtt-linux-arm64
+            release/enocean2mqtt-darwin-x64
+            release/enocean2mqtt-darwin-arm64
+            release/enocean2mqtt-windows-x64.exe

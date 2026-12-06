@@ -1,8 +1,8 @@
 node_modules
 dist
 .bun-cache
-packages/server/data
-packages/server/release
+/data
+/release
 *.db
 secrets.yaml
 .tanstack

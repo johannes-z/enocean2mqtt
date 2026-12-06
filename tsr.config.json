@@ -1,0 +1,4 @@
+{
+  "routesDirectory": "./src/web/app/routes",
+  "generatedRouteTree": "./src/web/app/routeTree.gen.ts"
+}

@@ -1,0 +1,54 @@
+version: 1
+devices:
+  ffe76681:
+    targetId: '0a000003'
+    name: Living Room vent
+    profileId: D2-50-00
+    capabilities:
+      - off
+      - level1
+      - level2
+      - level3
+      - level4
+      - automatic
+      - supplyOnly
+      - exhaustOnly
+  ffe76682:
+    targetId: '0a000001'
+    name: Kitchen vent
+    profileId: D2-50-00
+    capabilities:
+      - off
+      - level1
+      - level2
+      - level3
+      - level4
+      - automatic
+      - supplyOnly
+      - exhaustOnly
+  ffe76683:
+    targetId: '0a000004'
+    name: Guest Room vent
+    profileId: D2-50-00
+    capabilities:
+      - off
+      - level1
+      - level2
+      - level3
+      - level4
+      - automatic
+      - supplyOnly
+      - exhaustOnly
+  ffe76684:
+    targetId: '0a000002'
+    name: Bed Room vent
+    profileId: D2-50-00
+    capabilities:
+      - off
+      - level1
+      - level2
+      - level3
+      - level4
+      - automatic
+      - supplyOnly
+      - exhaustOnly
