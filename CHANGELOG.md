@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 
+### Miscellaneous
+
+- Build darwin-arm64 release binary on macos-15 (286cc41)
+
+## v1.12.0
+
+
 ### Documentation
 
 - Rewrite README for users and move reference docs to docs/ (e17eb9a)
@@ -12,6 +19,8 @@ All notable changes to this project will be documented in this file.
 ### Miscellaneous
 
 - Add MIT license (e031025)
+
+- Release v1.12.0 (2e19c4c)
 
 
 ### Refactoring
