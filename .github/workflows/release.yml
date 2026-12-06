@@ -48,7 +48,7 @@ jobs:
           - os: macos-15-intel
             target: darwin-x64
             asset: enocean2mqtt-darwin-x64
-          - os: macos-14
+          - os: macos-15
             target: darwin-arm64
             asset: enocean2mqtt-darwin-arm64
           - os: windows-latest
