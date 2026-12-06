@@ -4,9 +4,31 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 
+### Documentation
+
+- Rewrite README for users and move reference docs to docs/ (e17eb9a)
+
+
+### Miscellaneous
+
+- Add MIT license (e031025)
+
+
+### Refactoring
+
+- Flatten repository and restructure the web UI (8e40f02)
+
+## v1.11.0
+
+
 ### Features
 
 - Enhance A5-04-01 and A5-04-02 profiles with T-Sensor support and update related tests (67902f2)
+
+
+### Miscellaneous
+
+- Release v1.11.0 (cea6a02)
 
 ## v1.10.0
 
