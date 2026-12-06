@@ -70,7 +70,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Build standalone binary
-        run: bun run build:release ${{ matrix.target }}
+        run: bun run build:release
 
       - name: Upload binary
         uses: actions/upload-artifact@v4

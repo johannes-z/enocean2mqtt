@@ -46,10 +46,12 @@ bun run start
 
 ## Release binaries
 
-Build all standalone binaries with `bun run build:release`, or select targets such as
-`bun run build:release windows-x64 linux-arm64`. Targeted builds keep the other outputs in
-`release/`. The bundled serial transport uses POSIX APIs, so the Windows binary
-supports only TCP transports and `TRANSPORT_TYPE=none`.
+`bun run build:release` builds the standalone binary for the current platform into `release/`. It
+compiles ahead of time with `--aot`, which cannot cross-compile, so CI builds each platform on a
+matching runner. `--trim-locales=en` removes unused Bun APIs and all `Intl` locale data except
+English; the server must not format with other locales, or the binary exits. The bundled serial
+transport uses POSIX APIs, so the Windows binary supports only TCP transports and
+`TRANSPORT_TYPE=none`.
 
 ## Architecture
 

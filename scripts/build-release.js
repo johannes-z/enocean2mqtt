@@ -1,45 +1,39 @@
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const targets = [
-  ['linux-x64', 'bun-linux-x64', 'enocean2mqtt-linux-x64'],
-  ['linux-arm64', 'bun-linux-arm64', 'enocean2mqtt-linux-arm64'],
-  ['darwin-x64', 'bun-darwin-x64', 'enocean2mqtt-darwin-x64'],
-  ['darwin-arm64', 'bun-darwin-arm64', 'enocean2mqtt-darwin-arm64'],
-  ['windows-x64', 'bun-windows-x64', 'enocean2mqtt-windows-x64.exe'],
-];
+const executables = {
+  'linux-x64': 'enocean2mqtt-linux-x64',
+  'linux-arm64': 'enocean2mqtt-linux-arm64',
+  'darwin-x64': 'enocean2mqtt-darwin-x64',
+  'darwin-arm64': 'enocean2mqtt-darwin-arm64',
+  'windows-x64': 'enocean2mqtt-windows-x64.exe',
+};
 
-const serverDirectory = join(import.meta.dir, '..');
-const releaseDirectory = join(serverDirectory, 'release');
-const requestedTargets = process.argv.slice(2);
-for (const target of requestedTargets) {
-  if (!targets.some(([name]) => name === target)) {
-    throw new Error(`Unknown release target: ${target}`);
-  }
-}
-const selectedTargets = requestedTargets.length
-  ? targets.filter(([name]) => requestedTargets.includes(name))
-  : targets;
+// --aot cannot cross-compile, so each platform builds its own release binary.
+const target = `${process.platform === 'win32' ? 'windows' : process.platform}-${process.arch}`;
+const executable = executables[target];
+if (!executable) throw new Error(`No release binary is defined for ${target}`);
 
-if (!requestedTargets.length) rmSync(releaseDirectory, { recursive: true, force: true });
+const rootDirectory = join(import.meta.dir, '..');
+const releaseDirectory = join(rootDirectory, 'release');
 mkdirSync(releaseDirectory, { recursive: true });
+const output = join(releaseDirectory, executable);
 
-for (const [name, target, executable] of selectedTargets) {
-  const output = join(releaseDirectory, executable);
-  const result = Bun.spawnSync(
-    [
-      process.execPath,
-      'build',
-      './src/main.ts',
-      '--compile',
-      `--target=${target}`,
-      ...(name.startsWith('windows-') ? ['--external', 'bun-serialport'] : []),
-      '--outfile',
-      output,
-    ],
-    { cwd: serverDirectory, stderr: 'inherit', stdout: 'inherit' },
-  );
+const result = Bun.spawnSync(
+  [
+    process.execPath,
+    'build',
+    './src/main.ts',
+    '--compile',
+    '--aot',
+    // The server never formats with Intl; the browser localizes the web UI.
+    '--trim-locales=en',
+    ...(target === 'windows-x64' ? ['--external', 'bun-serialport'] : []),
+    '--outfile',
+    output,
+  ],
+  { cwd: rootDirectory, stderr: 'inherit', stdout: 'inherit' },
+);
 
-  if (!result.success) throw new Error(`Failed to build ${name} release binary`);
-  console.log(`Built ${name}: ${output}`);
-}
+if (!result.success) throw new Error(`Failed to build ${target} release binary`);
+console.log(`Built ${target}: ${output}`);
