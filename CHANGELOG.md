@@ -6,7 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ### Miscellaneous
 
+- Compile release binaries ahead of time and trim unused APIs (2b0f839)
+
+## v1.12.1
+
+
+### Miscellaneous
+
 - Build darwin-arm64 release binary on macos-15 (286cc41)
+
+- Release v1.12.1 (c86f2e6)
 
 ## v1.12.0
 
