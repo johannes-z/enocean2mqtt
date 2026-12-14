@@ -1,20 +1,10 @@
-ARG BUILD_FROM
-FROM $BUILD_FROM
+# Serial transports load glibc's libc.so.6 through bun-serialport, so the add-on needs a Debian base.
+FROM ghcr.io/home-assistant/base-debian:trixie
 
-ENV LANG C.UTF-8
-SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+COPY --from=oven/bun:1-slim /usr/local/bin/bun /usr/local/bin/bun
 
-RUN apk add --no-cache \
-    curl \
-    libgcc \
-    libstdc++ \
-    udev
-
-COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
-
-COPY . /
-RUN cd / && bun install --production --frozen-lockfile
-
+WORKDIR /app
+COPY app/ /app/
 COPY run.sh /
 RUN chmod a+x /run.sh
 

@@ -1,8 +1,9 @@
 ---
 version: '1.0.1'
+# The slug identifies existing installations and their data; do not rename it.
 slug: 'node_server'
-name: 'EnOcean Binding'
-description: 'Starts a Bun webserver, exposing a Web API to control EnOcean WRLs'
+name: 'EnOcean2MQTT'
+description: 'Bridges EnOcean devices to MQTT and Home Assistant'
 init: false
 arch:
   - aarch64
@@ -11,12 +12,13 @@ startup: 'services'
 boot: 'auto'
 uart: true
 services:
-  - mqtt:need
+  - mqtt:want
 
 ports:
   3000/tcp: 3000
 ports_description:
-  3000/tcp: 'Webservice API'
+  3000/tcp: 'Web UI'
+webui: 'http://[HOST]:[PORT:3000]'
 
 options:
   transport_type: 'none'
@@ -25,6 +27,6 @@ options:
   rtscts: false
 schema:
   transport_type: 'list(none|serial|tcp)'
-  transport_path: 'str'
+  transport_path: 'str?'
   baud_rate: 'int'
   rtscts: 'bool'

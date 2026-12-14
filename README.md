@@ -162,9 +162,10 @@ bun run build:addon
 ```
 
 Copy the contents of `dist/addon` into a new folder under the `/addons` share of your Home
-Assistant installation, then install **EnOcean Binding** from **Settings → Add-ons → Add-on Store →
+Assistant installation, then install **EnOcean2MQTT** from **Settings → Add-ons → Add-on Store →
 Local add-ons** (choose **Check for updates** in the store menu if it does not appear yet). Set the
-transport type and path in the add-on options, and configure MQTT in the web UI on port `3000`.
+transport type and path in the add-on options. If the Mosquitto broker add-on is installed, the
+add-on connects to it automatically; otherwise configure MQTT in the web UI on port `3000`.
 
 ## Configuration
 
