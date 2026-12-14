@@ -4,9 +4,35 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 
+### Bug Fixes
+
+- Build on Debian base and auto-configure MQTT (3fe4094)
+
+- Avoid rendering 0 for empty device controls (57e24d7)
+
+
+### Documentation
+
+- Add AI assistance disclaimer to README (bb16667)
+
+
+### Miscellaneous
+
+- Bundle all dependencies and add CI workflow (5273803)
+
+
+### Refactoring
+
+- Replace polycrc with built-in CRC-8 (e8b18b4)
+
+## v1.12.2
+
+
 ### Miscellaneous
 
 - Compile release binaries ahead of time and trim unused APIs (2b0f839)
+
+- Release v1.12.2 (60cc8b9)
 
 ## v1.12.1
 
