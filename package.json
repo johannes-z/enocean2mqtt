@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "bun run generate-routes && bun scripts/build.js && bun build ./src/index.ts --outdir ./dist --target bun --external bun-serialport && bun build ./src/main.ts --outdir ./dist --target bun --external bun-serialport",
+    "build": "bun run generate-routes && bun scripts/build.js && bun build ./src/main.ts --outdir ./dist --target bun",
     "build:addon": "bun scripts/build-addon.js",
     "build:release": "bun run generate-routes && bun scripts/build-release.js",
     "changelog": "git-cliff --output CHANGELOG.md",
