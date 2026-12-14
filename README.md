@@ -1,5 +1,8 @@
 # EnOcean2MQTT
 
+> [!NOTE]
+> This project was developed with AI coding assistants under human direction. Every change was reviewed and tested by the maintainer before release. It still comes without warranty; see [License](#license).
+
 EnOcean2MQTT bridges EnOcean devices to MQTT, much like Zigbee2MQTT does for Zigbee. It connects to an
 EnOcean transceiver such as the EnOcean USB 300, pairs devices through a web UI, decodes and encodes
 their telegrams, and exposes them over MQTT with optional Home Assistant discovery.
