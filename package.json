@@ -27,7 +27,6 @@
     "bun-serialport": "0.2.0",
     "lucide-react": "^1.88.0",
     "mqtt": "^5.17.0",
-    "polycrc": "1.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "yaml": "^2.9.1"
