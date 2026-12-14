@@ -62,12 +62,12 @@ export function Pairing() {
           </button>
         </div>
       )}
-      {message.text && (
+      {message && (
         <p
-          className={`form-message ${message.error ? 'error' : ''}`}
+          className="form-message"
           role="status"
         >
-          {message.text}
+          {message}
         </p>
       )}
       <div className="channel-section">

@@ -202,8 +202,7 @@ p {
   gap: 12px;
   background: var(--surface);
 }
-.topbar-title,
-.topbar-actions {
+.topbar-title {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -219,7 +218,6 @@ p {
   font-size: 12px;
   white-space: nowrap;
 }
-.connection-state,
 .settings-status {
   display: inline-flex;
   align-items: center;
@@ -245,8 +243,7 @@ p {
   background: var(--warning);
 }
 .status-dot.error,
-.error .status-dot,
-.offline .status-dot {
+.error .status-dot {
   background: var(--danger);
 }
 .page-content {
@@ -413,12 +410,6 @@ p {
   padding: 4px 8px;
   font-size: 12px;
 }
-.heading-count {
-  font-size: 16px;
-  color: var(--muted);
-  font-weight: 400;
-  margin-left: 8px;
-}
 .chevron-open {
   transform: rotate(180deg);
 }
@@ -489,9 +480,6 @@ p {
 }
 .availability.online {
   color: var(--success);
-}
-.availability.offline {
-  color: var(--danger);
 }
 .device-actions {
   display: flex;
@@ -1049,17 +1037,6 @@ p {
   .topbar-title {
     gap: 10px;
   }
-  .topbar-actions {
-    gap: 8px;
-  }
-  .topbar-actions .secondary-button {
-    min-height: 34px;
-    padding: 6px 10px;
-    font-size: 11px;
-  }
-  .connection-state {
-    font-size: 10px;
-  }
   .page-content {
     padding: 24px 20px 40px;
   }
@@ -1198,9 +1175,6 @@ p {
   }
 }
 @media (max-width: 380px) {
-  .connection-state {
-    display: none;
-  }
   .page-content,
   .topbar,
   .sidebar {

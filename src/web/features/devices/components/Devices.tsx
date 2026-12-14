@@ -170,12 +170,12 @@ function DeviceRow({ device }: { device: Device }) {
                   <dt>Last seen</dt>
                   <dd>{formatLastSeen(device.lastSeen)}</dd>
                 </dl>
-                {entity?.controls?.length && (
+                {entity?.controls?.length ? (
                   <DeviceCommandForm
                     device={device}
                     disabled={disabled}
                   />
-                )}
+                ) : null}
               </div>
               <div>
                 <h3>Reported state</h3>
@@ -204,10 +204,7 @@ function DeviceCommandForm({ device, disabled }: { device: Device; disabled: boo
       }}
       onSubmit={async (event) => {
         event.preventDefault();
-        const form = new FormData(
-          event.currentTarget,
-          (event.nativeEvent as SubmitEvent).submitter,
-        );
+        const form = new FormData(event.currentTarget, event.nativeEvent.submitter);
         const action = form.get('action');
         const request: Record<string, unknown> = {};
         if (typeof action === 'string') request[action] = true;

@@ -120,14 +120,14 @@ function PacketRow({ packet, devices }: { packet: ListenPacket; devices: Device[
       <summary>
         <span className={`direction ${packet.direction}`}>{packet.direction.toUpperCase()}</span>
         <time dateTime={packet.timestamp}>{new Date(packet.timestamp).toLocaleTimeString()}</time>
-        <div className="packet-device">
+        <span className="packet-device">
           <strong>{title}</strong>
           {device && (
             <span>
               <code>{formatTargetId(device.targetId)}</code> / {device.profileId}
             </span>
           )}
-        </div>
+        </span>
         <code>
           {packet.data}
           {packet.optionalData ? ` | ${packet.optionalData}` : ''}

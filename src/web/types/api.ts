@@ -1,6 +1,6 @@
 import type { Device as RegisteredDevice } from '../../devices/types';
 import type { ProfileEntityDescriptor, ProfileEntityState } from '../../profiles/types';
-export type { ListenPacket, ListenSnapshot as ListenResponse } from '../../transport/listener';
+export type { ListenPacket } from '../../transport/listener';
 import type { ListenSnapshot } from '../../transport/listener';
 import type { DongleVersion } from '../../transport/esp3';
 
